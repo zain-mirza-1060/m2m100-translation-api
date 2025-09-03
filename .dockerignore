@@ -1,0 +1,17 @@
+# Ignore development files
+.git/
+.gitignore
+README.md
+tests/
+*.pyc
+__pycache__/
+.pytest_cache/
+.coverage
+*.log
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+download_model.py

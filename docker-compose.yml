@@ -1,0 +1,30 @@
+services:
+  translation-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DEVICE=auto
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    runtime: nvidia
+    gpus: all
+    mem_limit: 6g
+    mem_reservation: 4g
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+          memory: 4G
+        limits:
+          memory: 6G
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/languages"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
